@@ -1,0 +1,8 @@
+.venv/
+data/
+pipeline.log
+.env
+.DS_Store
+__pycache__/
+src/practice.py
+src/*.ipynb
