@@ -6,3 +6,4 @@ pipeline.log
 __pycache__/
 src/practice.py
 src/*.ipynb
+practice/

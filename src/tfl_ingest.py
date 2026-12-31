@@ -106,7 +106,6 @@ def load(rows: list[tuple]) -> None:
 
 
 def main() -> int:
-    snapshot_at = datetime.now(timezone.utc)
     try:
         lines = fetch_line_status()
     except requests.RequestException as error:
@@ -114,7 +113,7 @@ def main() -> int:
         status = getattr(error.response, "status_code", "no response")
         log.error("TfL request failed: %s (%s)", type(error).__name__, status)
         return 1
-
+    snapshot_at = datetime.now(timezone.utc)
     raw_path = save_raw(lines, snapshot_at)
     rows = to_rows(lines, snapshot_at)
     load(rows)
